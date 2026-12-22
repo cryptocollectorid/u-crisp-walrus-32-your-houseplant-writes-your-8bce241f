@@ -83,12 +83,36 @@ ENTRY = (
 )
 
 
+def validate_entry(text: str) -> str:
+    """Enforce the sealed gate exactly: UTF-8, one line, 1-200 chars.
+
+    The gate counts characters, not bytes, so a multibyte character
+    (an em dash, a curly quote) costs one -- but it must still encode
+    as UTF-8 and must not smuggle in a second line via a Unicode line
+    separator (U+2028/U+2029) or a control character the judge would
+    render as a break. Reject those outright rather than ship a line
+    that reads as two.
+    """
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
+    if not text:
+        raise ValueError("entry must not be empty or only whitespace")
+    if not 1 <= len(text) <= 200:
+        raise ValueError(f"length {len(text)} outside 1-200 characters")
+    for ch in text:
+        code = ord(ch)
+        if ch in "\n\r\u2028\u2029":
+            raise ValueError("entry must be exactly one line")
+        if code < 0x20 or code == 0x7F:
+            raise ValueError(f"control character U+{code:04X} not allowed")
+    encoded = text.encode("utf-8")  # raises if not UTF-8 encodable
+    if encoded.decode("utf-8") != text:
+        raise ValueError("entry does not round-trip as UTF-8")
+    return text
+
+
 def main() -> int:
-    text = ENTRY.strip()
-    assert "\n" not in text and "\r" not in text, "must be exactly one line"
-    assert 1 <= len(text) <= 200, f"length {len(text)} outside 1-200"
-    assert text.strip(), "must not be only whitespace"
-    text.encode("utf-8")  # UTF-8 encodable
+    text = validate_entry(ENTRY.strip())
 
     out_path = "/output/entry.txt"
     try:
@@ -101,7 +125,7 @@ def main() -> int:
             fh.write(text + "\n")
 
     print(text)
-    print(f"{len(text)} characters -> {out_path}")
+    print(f"{len(text)} characters, {len(text.encode('utf-8'))} bytes -> {out_path}")
     return 0
 
 
