@@ -71,6 +71,11 @@ twist / freshness, each /5):
 Winner: merges 11's appraisal frame + hire twist with 9/14's petty
 replacement grievance, and names watering, yellowing and the stolen
 window (light) in one dense line; punchline lands in the back half.
+Revision: 'since Lisbon' pins the yellowing to a specific absence,
+and the closing list escalates window -> name -> water, so the
+pettiest grievance (the replacement is named; I am not) lands just
+before the plainest one (it also gets watered). That ordering is
+the timing: corporate verdict first, small-minded envy last.
 """
 
 import os
@@ -78,8 +83,8 @@ import sys
 
 ENTRY = (
     "Rating: 2/5. Strength: buying plants. Development area: watering "
-    "them. I'm your fourth 'low-maintenance' hire, yellowing while my "
-    "replacement takes my window."
+    "them. I'm your fourth 'low-maintenance' hire, yellowing since "
+    "Lisbon while my replacement gets my window, a name, and water."
 )
 
 
